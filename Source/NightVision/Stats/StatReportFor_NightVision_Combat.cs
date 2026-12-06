@@ -46,42 +46,33 @@ public static class StatReportFor_NightVision_Combat
         var fullLightFactor = comp.FactorFromGlow(FullLight);
 
 
-        strHelper.AddMainHeader();
+        CombatStatStrHelper.AddMainHeader();
 
-        if (Settings.CombatStore.RangedHitEffectsEnabled.Value)
+        if (Settings.CombatStore.RangedHitEffectsEnabled.Value && ShowRangedEffectsForPawn(pawn))
         {
-            if (ShowRangedEffectsForPawn(pawn))
+            CombatStatStrHelper.AddLine(Str_Combat.ShootTargetAtGlow());
+
+
+            for (var i = 1; i <= 4; i++)
             {
-                strHelper.AddLine(Str_Combat.ShootTargetAtGlow());
+                var hit = ShotReport.HitFactorFromShooter(pawn, i * 5);
 
-
-                for (var i = 1; i <= 4; i++)
-                {
-                    var hit = ShotReport.HitFactorFromShooter(pawn, i * 5);
-
-                    strHelper.AddLine(
-                        Str_Combat.ShotChanceTransform(
-                            i * 5,
-                            hit,
-                            CombatHelpers.HitChanceGlowTransform(hit,
-                                noLightFactor),
-                            CombatHelpers.HitChanceGlowTransform(hit,
-                                fullLightFactor)
-                        )
-                    );
-                }
-
-                strHelper.NextLine();
+                CombatStatStrHelper.AddLine(
+                    Str_Combat.ShotChanceTransform(
+                        i * 5,
+                        hit,
+                        CombatHelpers.HitChanceGlowTransform(hit,
+                            noLightFactor),
+                        CombatHelpers.HitChanceGlowTransform(hit,
+                            fullLightFactor)
+                    )
+                );
             }
-            // TODO add line reporting why effects are not appearing
+
+            CombatStatStrHelper.NextLine();
         }
 
-        if (!Settings.CombatStore.MeleeHitEffectsEnabled.Value)
-        {
-            return strHelper.ToString();
-        }
-
-        if (!ShowMeleeEffectsForPawn(pawn))
+        if (!Settings.CombatStore.MeleeHitEffectsEnabled.Value || !ShowMeleeEffectsForPawn(pawn))
         {
             return strHelper.ToString();
         }
@@ -91,10 +82,10 @@ public static class StatReportFor_NightVision_Combat
 
         var caps = Settings.Store.MultiplierCaps;
 
-        strHelper.AddLine(Str_Combat.StrikeTargetAtGlow());
+        CombatStatStrHelper.AddLine(Str_Combat.StrikeTargetAtGlow());
 
 
-        strHelper.AddLine(
+        CombatStatStrHelper.AddLine(
             Str_Combat.StrikeChanceTransform(
                 meleeHit,
                 CombatHelpers.HitChanceGlowTransform(meleeHit,
@@ -104,9 +95,9 @@ public static class StatReportFor_NightVision_Combat
             )
         );
 
-        strHelper.NextLine();
+        CombatStatStrHelper.NextLine();
 
-        strHelper.AddSurpriseAttackHeader();
+        CombatStatStrHelper.AddSurpriseAttackHeader();
 
         ///////////////////////////////////////////
         //// Surprise attack stats at 0% light ////
@@ -114,26 +105,23 @@ public static class StatReportFor_NightVision_Combat
         var noLightSurpAttChance =
             CombatHelpers.SurpriseAttackChance(noLightFactor, caps.min);
         // attack vs pawn with minimum LM
-        strHelper.AddSurpriseAttackRow(NoLight, noLightFactor, caps.min);
+        CombatStatStrHelper.AddSurpriseAttackRow(NoLight, noLightFactor, caps.min);
 
         // skip if we need more room to show dodge stats
-        if (pawnDodgeVal.IsTrivial())
+        if (pawnDodgeVal.IsTrivial() && noLightSurpAttChance.IsNonTrivial())
         {
             //skip if chance was 0% vs pawn with min LM (as it won't be different
+            // attack vs pawn with normal LM
+            noLightSurpAttChance =
+                CombatHelpers.SurpriseAttackChance(noLightFactor, 1f);
+
+            CombatStatStrHelper.AddSurpriseAttackRow(NoLight, noLightFactor, 1);
+
+            // skip as above
             if (noLightSurpAttChance.IsNonTrivial())
             {
-                // attack vs pawn with normal LM
-                noLightSurpAttChance =
-                    CombatHelpers.SurpriseAttackChance(noLightFactor, 1f);
-
-                strHelper.AddSurpriseAttackRow(NoLight, noLightFactor, 1);
-
-                // skip as above
-                if (noLightSurpAttChance.IsNonTrivial())
-                {
-                    // attack vs pawn with max LM
-                    strHelper.AddSurpriseAttackRow(0, noLightFactor, caps.max);
-                }
+                // attack vs pawn with max LM
+                CombatStatStrHelper.AddSurpriseAttackRow(0, noLightFactor, caps.max);
             }
         }
         ////////////////////////////////////////////
@@ -145,40 +133,40 @@ public static class StatReportFor_NightVision_Combat
         if (pawnDodgeVal.IsTrivial())
         {
             // attack vs pawn with min LM
-            strHelper.AddSurpriseAttackRow(fullLightFactor, fullLightFactor, caps.min);
+            CombatStatStrHelper.AddSurpriseAttackRow(fullLightFactor, fullLightFactor, caps.min);
         }
 
         // attack vs pawn with normal LM
-        strHelper.AddSurpriseAttackRow(fullLightFactor, fullLightFactor, 1f);
-        strHelper.NextLine();
+        CombatStatStrHelper.AddSurpriseAttackRow(fullLightFactor, fullLightFactor, 1f);
+        CombatStatStrHelper.NextLine();
         /////////////////////////////////////////////
 
         /////////////////////////////////////////////
         ////             Dodge Stats             ////
 
 
-        strHelper.AddDodgeHeader();
+        CombatStatStrHelper.AddDodgeHeader();
 
         // This pawns chance to dodge when attacked
 
         // attacked by pawn with min LM in no light
-        strHelper.AddDodgeRow(NoLight, caps.min, noLightFactor, pawnDodgeVal);
+        CombatStatStrHelper.AddDodgeRow(NoLight, caps.min, noLightFactor, pawnDodgeVal);
 
         // skip if pawns dodge value is zero
         if (pawnDodgeVal.IsNonTrivial())
         {
             // attacked by pawn with normal LM in no light
-            strHelper.AddDodgeRow(NoLight, 1f, noLightFactor, pawnDodgeVal);
+            CombatStatStrHelper.AddDodgeRow(NoLight, 1f, noLightFactor, pawnDodgeVal);
 
             // attacked by pawn with max LM in no light
-            strHelper.AddDodgeRow(NoLight, caps.max, noLightFactor, pawnDodgeVal);
+            CombatStatStrHelper.AddDodgeRow(NoLight, caps.max, noLightFactor, pawnDodgeVal);
 
             // attacked by pawn with min LM in no light
-            strHelper.AddDodgeRow(FullLight, caps.min, fullLightFactor, pawnDodgeVal);
+            CombatStatStrHelper.AddDodgeRow(FullLight, caps.min, fullLightFactor, pawnDodgeVal);
         }
 
         //attacked by pawn with normal LM in full light
-        strHelper.AddDodgeRow(FullLight, 1, fullLightFactor, pawnDodgeVal);
+        CombatStatStrHelper.AddDodgeRow(FullLight, 1, fullLightFactor, pawnDodgeVal);
 
         return strHelper.ToString();
     }
@@ -189,17 +177,17 @@ public static class StatReportFor_NightVision_Combat
         var glow = GlowFor.GlowAt(pawn);
         var glowFactor = GlowFor.FactorOrFallBack(pawn, glow);
 
-        strHelper.AddRangedCdRow(glow, skillLevel, glowFactor);
+        CombatStatStrHelper.AddRangedCdRow(glow, skillLevel, glowFactor);
 
         glow = 1f;
         glowFactor = GlowFor.FactorOrFallBack(pawn, glow);
 
-        strHelper.AddRangedCdRow(glow, skillLevel, glowFactor);
+        CombatStatStrHelper.AddRangedCdRow(glow, skillLevel, glowFactor);
 
         glow = 0f;
         glowFactor = GlowFor.FactorOrFallBack(pawn, glow);
 
-        strHelper.AddRangedCdRow(glow, skillLevel, glowFactor);
+        CombatStatStrHelper.AddRangedCdRow(glow, skillLevel, glowFactor);
 
 
         return strHelper.ToString();
@@ -226,20 +214,19 @@ public static class StatReportFor_NightVision_Combat
 #endif
         }
 
-        public void NextLine()
+        public static void NextLine()
         {
             sb.AppendLine();
         }
 
-        public void AddLine(string line)
+        public static void AddLine(string line)
         {
             sb.AppendLine(line);
         }
 
 
-        public void AddMainHeader()
+        public static void AddMainHeader()
         {
-            // TODO move hit chance parts to a different function - see violence disabled pawns
             AddLine(Str_Combat.LMDef);
             AddLine(Str_Combat.AnimalAndMechNote);
             NextLine();
@@ -247,7 +234,7 @@ public static class StatReportFor_NightVision_Combat
             AddLine(Str_Combat.HitChanceHeader());
         }
 
-        public void AddSurpriseAttackHeader()
+        public static void AddSurpriseAttackHeader()
         {
             AddLine(
                 Str_Combat.SurpriseAttackTitle.PadLeft(20, '-').PadRight(30, '-')
@@ -259,13 +246,13 @@ public static class StatReportFor_NightVision_Combat
             AddLine(Str_Combat.SurpriseAtkCalcHeader());
         }
 
-        public void AddSurpriseAttackRow(float glow, float atkLM, float defLM)
+        public static void AddSurpriseAttackRow(float glow, float atkLM, float defLM)
         {
             var chance = CombatHelpers.SurpriseAttackChance(atkLM, defLM);
             AddLine(Str_Combat.SurpriseAtkCalcRow(glow, atkLM, defLM, chance));
         }
 
-        public void AddDodgeHeader()
+        public static void AddDodgeHeader()
         {
             AddLine(Str_Combat.DodgeTitle.PadLeft(20, '-').PadRight(30, '-')
             );
@@ -276,13 +263,13 @@ public static class StatReportFor_NightVision_Combat
             AddLine(Str_Combat.DodgeCalcHeader());
         }
 
-        public void AddDodgeRow(float glow, float atkLM, float defLM, float baseDodge)
+        public static void AddDodgeRow(float glow, float atkLM, float defLM, float baseDodge)
         {
             AddLine(Str_Combat.DodgeCalcRow(glow, atkLM, defLM, baseDodge,
                 CombatHelpers.DodgeChanceFunction(baseDodge, atkLM - defLM)));
         }
 
-        public void AddRangedCdRow(float glow, int skill, float glowFactor)
+        public static void AddRangedCdRow(float glow, int skill, float glowFactor)
         {
             AddLine(Str_Combat.RangedCooldown(glow, skill, CombatHelpers.RangedCooldownMultiplier(skill, glowFactor)));
         }

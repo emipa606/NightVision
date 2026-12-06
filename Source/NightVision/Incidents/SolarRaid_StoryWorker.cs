@@ -73,99 +73,91 @@ public class SolarRaid_StoryWorker
             return;
         }
 
+        LastFlareStartTick = solarFlare.startTick;
+
+        if (solarFlare.TicksLeft <= MinTicksLeftToFireInc)
         {
-            LastFlareStartTick = solarFlare.startTick;
-
-            if (solarFlare.TicksLeft <= MinTicksLeftToFireInc)
-            {
-                return;
-            }
-
-            var difficultyDef = Find.Storyteller.difficulty;
-
-            if (!difficultyDef.allowBigThreats)
-            {
-                return;
-            }
-
-
-            var potentialTargets = Find.Maps.FindAll(map => map.IsPlayerHome);
-
-            if (potentialTargets.Count == 0)
-            {
-                return;
-            }
-
-            var hourCount = 0;
-            // use tolist to force eval
-            var anony = potentialTargets
-                .Select(target => new
-                {
-                    mapID = target.uniqueID,
-                    hours = CalcPotentialHoursToFire(target, solarFlare.TicksLeft, ref hourCount)
-                }).Where(anon => anon.hours != null).ToList();
-
-
-            if (
-                hourCount == 0)
-            {
-                return;
-            }
-
-            var ticksTillFireInHourTerms = -1250 + Rand.Range(0, hourCount * 2500);
-
-            var firingTick = -1;
-            var mapId = -1;
-
-            foreach (var mapHours in anony)
-            {
-                foreach (var hour in mapHours.hours)
-                {
-                    if (ticksTillFireInHourTerms < 1250)
-                    {
-                        firingTick = (hour * 2500) + ticksTillFireInHourTerms;
-
-                        break;
-                    }
-
-                    ticksTillFireInHourTerms -= 2500;
-                }
-
-                if (firingTick <= 0)
-                {
-                    continue;
-                }
-
-                mapId = mapHours.mapID;
-
-                break;
-            }
-
-            if (firingTick < 0 || mapId < 0)
-            {
-                Log.Message(new string('-', 20));
-                Log.Message("NVGameComponent");
-                Log.Message("TickCheckForFlareRaid");
-                Log.Message("No tick or map index found when there should be one.");
-                Log.Message(new string('-', 20));
-
-                return;
-            }
-
-
-            QueuedFiringTick = firingTick + Find.TickManager.TicksAbs;
-            QueuedMapID = mapId;
+            return;
         }
+
+        var difficultyDef = Find.Storyteller.difficulty;
+
+        if (!difficultyDef.allowBigThreats)
+        {
+            return;
+        }
+
+
+        var potentialTargets = Find.Maps.FindAll(map => map.IsPlayerHome);
+
+        if (potentialTargets.Count == 0)
+        {
+            return;
+        }
+
+        var hourCount = 0;
+        // use tolist to force eval
+        var anony = potentialTargets
+            .Select(target => new
+            {
+                mapID = target.uniqueID,
+                hours = CalcPotentialHoursToFire(target, solarFlare.TicksLeft, ref hourCount)
+            }).Where(anon => anon.hours != null).ToList();
+
+
+        if (
+            hourCount == 0)
+        {
+            return;
+        }
+
+        var ticksTillFireInHourTerms = -1250 + Rand.Range(0, hourCount * 2500);
+
+        var firingTick = -1;
+        var mapId = -1;
+
+        foreach (var mapHours in anony)
+        {
+            foreach (var hour in mapHours.hours)
+            {
+                if (ticksTillFireInHourTerms < 1250)
+                {
+                    firingTick = (hour * 2500) + ticksTillFireInHourTerms;
+
+                    break;
+                }
+
+                ticksTillFireInHourTerms -= 2500;
+            }
+
+            if (firingTick <= 0)
+            {
+                continue;
+            }
+
+            mapId = mapHours.mapID;
+
+            break;
+        }
+
+        if (firingTick < 0 || mapId < 0)
+        {
+            Log.Message(new string('-', 20));
+            Log.Message("NVGameComponent");
+            Log.Message("TickCheckForFlareRaid");
+            Log.Message("No tick or map index found when there should be one.");
+            Log.Message(new string('-', 20));
+
+            return;
+        }
+
+
+        QueuedFiringTick = firingTick + Find.TickManager.TicksAbs;
+        QueuedMapID = mapId;
     }
 
-    private void TryFireFlareRaid(Map map)
+    private static void TryFireFlareRaid(Map map)
     {
-        //int ticksGame = Find.TickManager.TicksGame;
-
-        //if (GlobalLastFireTick > 0 && (ticksGame - GlobalLastFireTick) / 60000f < FlareRaidDef.minRefireDays)
-        //{
-        //    return false;
-        //}
         if (!Rand.Chance(SolarRaid_IncidentWorker.ChanceForFlareRaid(map)))
         {
             return;
@@ -182,7 +174,7 @@ public class SolarRaid_StoryWorker
         Find.Storyteller.TryFire(new FiringIncident(FlareRaidDef, null, newParms));
     }
 
-    private int[] CalcPotentialHoursToFire(Map map, int flareTicks, ref int hourCount)
+    private static int[] CalcPotentialHoursToFire(Map map, int flareTicks, ref int hourCount)
     {
         var currentTick = Find.TickManager.TicksAbs;
 

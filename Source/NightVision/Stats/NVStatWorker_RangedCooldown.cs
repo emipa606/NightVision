@@ -28,7 +28,7 @@ public class NVStatWorker_RangedCooldown : NVStatWorker
         return StatReportFor_NightVision_Combat.RangedCoolDown(pawn, skillLevel);
     }
 
-    public override string GetStatDrawEntryLabel(StatDef statDef, float value, ToStringNumberSense numberSense,
+    public override string GetStatDrawEntryLabel(StatDef stat, float value, ToStringNumberSense numberSense,
         StatRequest optionalReq, bool finalized = true)
     {
         return $"x{GetValueUnfinalized(optionalReq).ToStringPercent()}";

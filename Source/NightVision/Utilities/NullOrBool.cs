@@ -21,40 +21,46 @@ public enum TriBool : sbyte
 /// </summary>
 public static class TriBoolExtensions
 {
-    public static bool IsUndefined(this TriBool val)
+    extension(TriBool val)
     {
-        return val == TriBool.Undefined;
+        public bool IsUndefined()
+        {
+            return val == TriBool.Undefined;
+        }
+
+        public bool IsTrue()
+        {
+            return val == TriBool.True;
+        }
+
+        /// <returns>True if val == (False OR Undefined)</returns>
+        public bool IsNotTrue()
+        {
+            return val != TriBool.True;
+        }
+
+        public bool IsFalse()
+        {
+            return val == TriBool.False;
+        }
+
+        /// <returns>True if val == (True OR Undefined)</returns>
+        public bool IsNotFalse()
+        {
+            return val != TriBool.False;
+        }
     }
 
-    public static bool IsTrue(this TriBool val)
+    extension(ref TriBool val)
     {
-        return val == TriBool.True;
-    }
+        public void MakeTrue()
+        {
+            val = TriBool.True;
+        }
 
-    /// <returns>True if val == (False OR Undefined)</returns>
-    public static bool IsNotTrue(this TriBool val)
-    {
-        return val != TriBool.True;
-    }
-
-    public static bool IsFalse(this TriBool val)
-    {
-        return val == TriBool.False;
-    }
-
-    /// <returns>True if val == (True OR Undefined)</returns>
-    public static bool IsNotFalse(this TriBool val)
-    {
-        return val != TriBool.False;
-    }
-
-    public static void MakeTrue(this ref TriBool val)
-    {
-        val = TriBool.True;
-    }
-
-    public static void MakeFalse(this ref TriBool val)
-    {
-        val = TriBool.False;
+        public void MakeFalse()
+        {
+            val = TriBool.False;
+        }
     }
 }

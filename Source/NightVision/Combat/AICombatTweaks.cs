@@ -1,6 +1,4 @@
-﻿// Nightvision NightVision AICombatTweaks.cs
-// 
-// 31 10 2018
+﻿// Nightvision AICombatTweaks.cs
 // 
 // 31 10 2018
 

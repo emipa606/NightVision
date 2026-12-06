@@ -94,16 +94,15 @@ public static class Classifier
             }
         }
 
-        if (result.Count == 0)
+        switch (result.Count)
         {
-            return result;
+            case 0:
+                return result;
+            case >= 2 when Math.Abs(result[0] - result[1]) < 0.005f:
+                result[0] = LightModifiersBase.PSLightModifiers[offsetIndex] / 2;
+                break;
         }
 
-
-        if (result.Count >= 2 && Math.Abs(result[0] - result[1]) < 0.005f)
-        {
-            result[0] = LightModifiersBase.PSLightModifiers[offsetIndex] / 2;
-        }
 
         result.Sort();
 

@@ -1,6 +1,4 @@
-﻿// Nightvision NightVision AttackTargetFinder_BestAttackTarget.cs
-// 
-// 20 10 2018
+﻿// Nightvision AttackTargetFinder_BestAttackTarget.cs
 // 
 // 20 10 2018
 
@@ -8,7 +6,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
-using JetBrains.Annotations;
 using RimWorld;
 using Verse;
 
@@ -41,23 +38,6 @@ public static class JobGiverAIFightEnemy_FindAttackTarget
     // IL_007b: castclass    Verse.Thing
     // IL_0080: ret
 
-    //protected virtual Thing FindAttackTarget(Pawn pawn)
-    //{
-    //    TargetScanFlags targetScanFlags = TargetScanFlags.NeedLOSToPawns | TargetScanFlags.NeedReachableIfCantHitFromMyPos | TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable;
-    //    if (this.needLOSToAcquireNonPawnTargets)
-    //    {
-    //        targetScanFlags |= TargetScanFlags.NeedLOSToNonPawns;
-    //    }
-    //    if (this.PrimaryVerbIsIncendiary(pawn))
-    //    {
-    //        targetScanFlags |= TargetScanFlags.NeedNonBurning;
-    //    }
-    //    return (Thing)AttackTargetFinder.BestAttackTarget(pawn, targetScanFlags, (Thing x) => this.ExtraTargetValidator(pawn, x), 0f, >>>>> this.targetAcquireRadius <<<<<, this.GetFlagPosition(pawn), this.GetFlagRadius(pawn), false, true);
-    //}
-
-
-    [UsedImplicitly]
-    [HarmonyTranspiler]
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         CodeInstruction ldfldPawn = null;

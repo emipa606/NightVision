@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using JetBrains.Annotations;
 using RimWorld;
 using Verse;
 
@@ -8,9 +7,7 @@ namespace NightVision.Harmony;
 [HarmonyPatch(typeof(Verb_MeleeAttack), "GetNonMissChance")]
 public static class VerbMeleeAttack_GetNonMissChance
 {
-    [HarmonyPostfix]
-    [UsedImplicitly]
-    public static void GetNonMissChance_Postfix(ref Verb __instance, ref float __result, LocalTargetInfo target)
+    public static void Postfix(ref Verb __instance, ref float __result, LocalTargetInfo target)
     {
         if (__result > 0.999f || __instance.CasterPawn is not { } pawn ||
             pawn.TryGetComp<Comp_NightVision>() is not { } comp)

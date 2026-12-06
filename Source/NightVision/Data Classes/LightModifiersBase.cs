@@ -236,23 +236,24 @@ public class LightModifiersBase : IExposable, ISaveCheck
         VisionType newsetting
     )
     {
-        if (Setting != newsetting)
+        if (Setting != newsetting && newsetting == VisionType.NVCustom && !HasAnyCustomModifier())
         {
-            if (newsetting == VisionType.NVCustom && !HasAnyCustomModifier())
-            {
-                var defaultValues = DefaultOffsets;
+            var defaultValues = DefaultOffsets;
 
-                if (Math.Abs(defaultValues[0]) > 0.001 && Math.Abs(defaultValues[1]) > 0.001)
+            if (Math.Abs(defaultValues[0]) > 0.001 && Math.Abs(defaultValues[1]) > 0.001)
+            {
+                Offsets = DefaultOffsets.ToArray();
+            }
+            else
+            {
+                switch (Setting)
                 {
-                    Offsets = DefaultOffsets.ToArray();
-                }
-                else if (Setting == VisionType.NVNightVision)
-                {
-                    Offsets = NVLightModifiers.Offsets.ToArray();
-                }
-                else if (Setting == VisionType.NVPhotosensitivity)
-                {
-                    Offsets = PSLightModifiers.Offsets.ToArray();
+                    case VisionType.NVNightVision:
+                        Offsets = NVLightModifiers.Offsets.ToArray();
+                        break;
+                    case VisionType.NVPhotosensitivity:
+                        Offsets = PSLightModifiers.Offsets.ToArray();
+                        break;
                 }
             }
         }

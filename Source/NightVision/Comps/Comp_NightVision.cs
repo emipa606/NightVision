@@ -19,18 +19,6 @@ public class Comp_NightVision : ThingComp
     public readonly float[] NvhediffMods = new float[2];
     public readonly Dictionary<string, List<HediffDef>> PawnsNVHediffs = new();
     public readonly float[] PshediffMods = new float[2];
-    private bool _apparelNeedsChecking;
-    private float _fullLightModifier = -1;
-
-
-    private bool _hediffsNeedChecking;
-    private Pawn _intParentPawn;
-    private Race_LightModifiers _naturalLightModifiers;
-
-    private int _numRemainingEyes = -1;
-    private List<Hediff> _pawnsHediffs;
-    private List<BodyPartRecord> _raceSightParts;
-    private float _zeroLightModifier = -1;
     public bool ApparelGrantsNV;
     public bool ApparelNullsPS;
 
@@ -40,6 +28,15 @@ public class Comp_NightVision : ThingComp
     public int LastDarkTick;
 
     public List<Apparel> PawnsNVApparel = [];
+    private bool _apparelNeedsChecking;
+    private float _fullLightModifier = -1;
+
+
+    private bool _hediffsNeedChecking;
+    private Race_LightModifiers _naturalLightModifiers;
+
+    private int _numRemainingEyes = -1;
+    private float _zeroLightModifier = -1;
 
     /// <summary>
     ///     The glow mods of the pawns races eyes
@@ -83,10 +80,10 @@ public class Comp_NightVision : ThingComp
 
     [UsedImplicitly] public CompProperties_NightVision Props => (CompProperties_NightVision)props;
 
-    public Pawn ParentPawn => _intParentPawn ?? (_intParentPawn = parent as Pawn);
+    public Pawn ParentPawn => field ?? (field = parent as Pawn);
 
     private List<Hediff> PawnHediffs =>
-        _pawnsHediffs ?? (_pawnsHediffs = ParentPawn?.health?.hediffSet?.hediffs);
+        field ?? (field = ParentPawn?.health?.hediffSet?.hediffs);
 
     public int EyeCount => RaceSightParts.Count;
 
@@ -94,18 +91,18 @@ public class Comp_NightVision : ThingComp
     {
         get
         {
-            if (!_raceSightParts.NullOrEmpty())
+            if (!field.NullOrEmpty())
             {
-                return _raceSightParts;
+                return field;
             }
 
-            _raceSightParts = ParentPawn
+            field = ParentPawn
                 ?.RaceProps.body.GetPartsWithTag(Defs_Rimworld.EyeTag)
                 .ToList();
 
-            if (!_raceSightParts.NullOrEmpty())
+            if (!field.NullOrEmpty())
             {
-                return _raceSightParts;
+                return field;
             }
 
             Log.Message(
@@ -250,6 +247,12 @@ public class Comp_NightVision : ThingComp
     public float FactorFromGlow(
         float glow)
     {
+        if (ModLister.BiotechInstalled && ParentPawn?.genes != null &&
+            ParentPawn.genes.HasActiveGene(NVStatWorker.DarkVision))
+        {
+            return Constants.TRIVIAL_FACTOR;
+        }
+
         //If glow is approx. 0%
         if (glow.IsTrivial())
         {
@@ -333,9 +336,9 @@ public class Comp_NightVision : ThingComp
         InitPawnsApparel();
     }
 
-    public override void Initialize(CompProperties compprops)
+    public override void Initialize(CompProperties props)
     {
-        base.Initialize(compprops);
+        base.Initialize(props);
 
         //Note: Pawn.Dead is equivalent to ParentPawn.health.Dead, therefore null check
         if (parent == null || ParentPawn is not { Spawned: true } || ParentPawn.health == null || ParentPawn.Dead)
@@ -423,12 +426,9 @@ public class Comp_NightVision : ThingComp
                         tempPartsHediffDefs = [hediffDef];
                     }
                     //Check if it is a valid hediff
-                    else if (allSightHediffs.Contains(hediffDef))
+                    else if (allSightHediffs.Contains(hediffDef) && !tempPartsHediffDefs.Contains(hediffDef))
                     {
-                        if (!tempPartsHediffDefs.Contains(hediffDef))
-                        {
-                            tempPartsHediffDefs.Add(hediffDef);
-                        }
+                        tempPartsHediffDefs.Add(hediffDef);
                     }
                 }
 

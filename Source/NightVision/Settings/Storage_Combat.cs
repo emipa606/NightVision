@@ -115,9 +115,9 @@ public class Storage_Combat
             [HarmonyPatchType.Postfix, HarmonyPatchType.Postfix],
             [
                 AccessTools.Method(typeof(VerbMeleeAttack_GetNonMissChance),
-                    nameof(VerbMeleeAttack_GetNonMissChance.GetNonMissChance_Postfix)),
+                    nameof(VerbMeleeAttack_GetNonMissChance.Postfix)),
                 AccessTools.Method(typeof(VerbMeleeAttack_GetDodgeChance),
-                    nameof(VerbMeleeAttack_GetDodgeChance.GetDodgeChance_Postfix))
+                    nameof(VerbMeleeAttack_GetDodgeChance.Postfix))
             ]
         );
 
@@ -141,12 +141,12 @@ public class Storage_Combat
             ],
             [
                 AccessTools.Method(typeof(ShotReport_HitReportFor),
-                    nameof(ShotReport_HitReportFor.HitReportFor_Postfix)),
+                    nameof(ShotReport_HitReportFor.Postfix)),
                 AccessTools.Method(typeof(ShotReport_AimOnTargetChanceStandardTarget),
                     nameof(ShotReport_AimOnTargetChanceStandardTarget.Postfix)),
                 AccessTools.Method(
                     typeof(TooltipUtility_ShotCalculationTipString),
-                    nameof(TooltipUtility_ShotCalculationTipString.ShotCalculationTipString_Transpiler)
+                    nameof(TooltipUtility_ShotCalculationTipString.Transpiler)
                 ),
                 AccessTools.Method(typeof(CastPositionFinder_CastPositionPreference),
                     nameof(CastPositionFinder_CastPositionPreference.Transpiler))

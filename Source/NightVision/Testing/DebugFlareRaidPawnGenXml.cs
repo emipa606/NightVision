@@ -14,7 +14,7 @@ using Verse;
 
 namespace NightVision.Testing;
 
-public class DebugFlareRaidPawnGenXml
+public static class DebugFlareRaidPawnGenXml
 {
     public static pawnGenTrial CurrentTrial;
 

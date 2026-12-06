@@ -14,12 +14,12 @@ namespace NightVision;
 public class Settings : ModSettings
 {
     public static Settings Instance;
+    public readonly bool CEDetected = false;
     private readonly SettingsCache _cache;
     private readonly Storage_Combat _combatStore;
 
     private readonly Storage _store;
     private readonly List<TabRecord> _tabsList = [];
-    public readonly bool CEDetected = false;
     private ApparelTab _apparelTab;
     private CombatTab _combatTab;
     private DebugTab _debugTab;
@@ -61,8 +61,7 @@ public class Settings : ModSettings
 
     public void Initialise()
     {
-        var initialise = new Initialiser();
-        initialise.Startup();
+        Initialiser.Startup();
 
         if (Store.NullRefWhenLoading)
         {
@@ -192,13 +191,6 @@ public class Settings : ModSettings
 
     public void ClearDrawVariables()
     {
-        /*_debugTab.Clear();
-        _apparelTab.Clear();
-        _raceTab.Clear();
-        _generalTab.Clear();
-        _combatTab.Clear();
-        _hediffTab.Clear();
-        initialised = false;*/
         _debugTab = null;
         _apparelTab = null;
         _raceTab = null;

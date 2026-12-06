@@ -13,7 +13,7 @@ namespace NightVision;
 public partial class Initialiser
 
 {
-    private void FindAllValidRaces()
+    private static void FindAllValidRaces()
     {
         //Check for compprops so that humanlike req can be overridden in xml
         var raceDefList = DefDatabase<ThingDef>.AllDefsListForReading.FindAll(rdef => rdef.race is { } race &&

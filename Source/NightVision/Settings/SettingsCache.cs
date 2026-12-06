@@ -15,10 +15,6 @@ namespace NightVision;
 
 public class SettingsCache
 {
-    [CanBeNull] private List<HediffDef> _allHediffsCache;
-
-    [CanBeNull] private List<ThingDef> _headgearCache;
-
     private bool CacheInited;
 
     public float? MaxCache;
@@ -28,6 +24,9 @@ public class SettingsCache
     public float? NVZeroCache;
     public float? PSFullCache;
     public float? PSZeroCache;
+    [CanBeNull] private List<HediffDef> _allHediffsCache;
+
+    [CanBeNull] private List<ThingDef> _headgearCache;
 
     [NotNull]
     public List<ThingDef> GetAllHeadgear
@@ -39,7 +38,7 @@ public class SettingsCache
                 return _headgearCache;
             }
 
-            _headgearCache = [..Settings.Store.AllEyeCoveringHeadgearDefs];
+            _headgearCache = [.. Settings.Store.AllEyeCoveringHeadgearDefs];
 
             foreach (var appareldef in Settings.Store.NVApparel.Keys)
             {
@@ -59,6 +58,11 @@ public class SettingsCache
                 _headgearCache.Insert(0, appareldef);
             }
 
+            if (_headgearCache == null)
+            {
+                return null;
+            }
+
             _headgearCache = [.. _headgearCache.OrderBy(def => def.label)];
             return _headgearCache;
         }
@@ -74,7 +78,7 @@ public class SettingsCache
                 return _allHediffsCache;
             }
 
-            _allHediffsCache = [..Settings.Store.AllSightAffectingHediffs];
+            _allHediffsCache = [.. Settings.Store.AllSightAffectingHediffs];
 
             foreach (var hediffdef in Settings.Store.HediffLightMods.Keys)
             {
@@ -94,7 +98,12 @@ public class SettingsCache
                 _allHediffsCache.Insert(0, hediffdef);
             }
 
-            _allHediffsCache = [.._allHediffsCache.OrderBy(def => def.label)];
+            if (_allHediffsCache == null)
+            {
+                return null;
+            }
+
+            _allHediffsCache = [.. _allHediffsCache.OrderBy(def => def.label)];
 
             return _allHediffsCache;
         }
@@ -181,7 +190,7 @@ public class SettingsCache
     /// <summary>
     ///     So that the comps will update with the new settings, sets all the comps dirty
     /// </summary>
-    private void SetDirtyAllComps()
+    private static void SetDirtyAllComps()
     {
         foreach (var pawn in PawnsFinder.AllMaps_Spawned)
         {
@@ -199,7 +208,7 @@ public class SettingsCache
         Init();
     }
 
-    private void SetLightModifier(LightModifiersBase modifier, float? zeroVal, float? fullVal)
+    private static void SetLightModifier(LightModifiersBase modifier, float? zeroVal, float? fullVal)
     {
         if (zeroVal.HasValue)
         {

@@ -38,34 +38,37 @@ public static class Scribes
 
         Scribe_Collections.Look(ref tempList, "Apparel", LookMode.Deep);
 
-        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        switch (Scribe.mode)
         {
-            dictionary.Clear();
-            var removed = 0;
-
-            for (var i = tempList.Count - 1; i >= 0; i--)
+            case LoadSaveMode.LoadingVars:
             {
-                if (tempList[i] != null && tempList[i].HasValue())
-                {
-                    dictionary[tempList[i].Key] = tempList[i].Value;
-                }
-                else
-                {
-                    tempList.RemoveAt(i);
-                    removed++;
-                }
-            }
+                dictionary.Clear();
+                var removed = 0;
 
-            if (removed > 0)
-            {
-                Log.Message("NVNullEntryLog".Translate(removed, nameof(dictionary)));
-                anyNullRef = true;
-            }
-        }
+                for (var i = tempList.Count - 1; i >= 0; i--)
+                {
+                    if (tempList[i] != null && tempList[i].HasValue())
+                    {
+                        dictionary[tempList[i].Key] = tempList[i].Value;
+                    }
+                    else
+                    {
+                        tempList.RemoveAt(i);
+                        removed++;
+                    }
+                }
 
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-        {
-            tempList?.Clear();
+                if (removed > 0)
+                {
+                    Log.Message("NVNullEntryLog".Translate(removed, nameof(dictionary)));
+                    anyNullRef = true;
+                }
+
+                break;
+            }
+            case LoadSaveMode.PostLoadInit:
+                tempList?.Clear();
+                break;
         }
 
         return anyNullRef;

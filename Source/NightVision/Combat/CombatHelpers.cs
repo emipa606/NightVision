@@ -13,106 +13,99 @@ namespace NightVision;
 [NVHasSettingsDependentField]
 public static class CombatHelpers
 {
-    [NVSettingsDependentField]
-    private static float _attXCoeff = Settings.CombatStore.HitCurviness.Value / MultiplierCaps.Span;
-
-    [NVSettingsDependentField] private static float _rangedCooldownMultiplierBad;
-    [NVSettingsDependentField] private static float _rangedCooldownMultiplierGood;
-
-    [NVSettingsDependentField]
-    private static float _dodgeXCoeff = Settings.CombatStore.DodgeCurviness.Value / MultiplierCaps.Span;
-
-    [NVSettingsDependentField]
-    private static float _chanceOfSurpriseAttFactor = Settings.CombatStore.SurpriseAttackMultiplier.Value;
-
     private static FloatRange MultiplierCaps => Settings.Store.MultiplierCaps;
 
-    public static float DodgeXCoeff
+    [field: NVSettingsDependentField]
+    private static float DodgeXCoeff
     {
         get
         {
-            if (_dodgeXCoeff < 0)
+            if (field < 0)
             {
-                _dodgeXCoeff = Settings.CombatStore.DodgeCurviness.Value / MultiplierCaps.Span;
+                field = Settings.CombatStore.DodgeCurviness.Value / MultiplierCaps.Span;
             }
 
-            return _dodgeXCoeff;
+            return field;
         }
-        set => _dodgeXCoeff = value;
-    }
+        set;
+    } = Settings.CombatStore.DodgeCurviness.Value / MultiplierCaps.Span;
 
-    public static float AttXCoeff
+    [field: NVSettingsDependentField]
+    private static float AttXCoeff
     {
         get
         {
-            if (!(_attXCoeff < -1))
+            if (!(field < -1))
             {
-                return _attXCoeff;
+                return field;
             }
 
-            _attXCoeff = Settings.CombatStore.HitCurviness.Value / MultiplierCaps.Span;
+            field = Settings.CombatStore.HitCurviness.Value / MultiplierCaps.Span;
 
-            return _attXCoeff;
+            return field;
         }
-        set => _attXCoeff = value;
-    }
+        set;
+    } = Settings.CombatStore.HitCurviness.Value / MultiplierCaps.Span;
 
+    [field: NVSettingsDependentField]
     public static float ChanceOfSurpriseAttFactor
     {
         get
         {
-            if (_chanceOfSurpriseAttFactor < -1)
+            if (field < -1)
             {
-                _chanceOfSurpriseAttFactor = Settings.CombatStore.SurpriseAttackMultiplier.Value;
+                field = Settings.CombatStore.SurpriseAttackMultiplier.Value;
             }
 
-            return _chanceOfSurpriseAttFactor;
+            return field;
         }
-        set => _chanceOfSurpriseAttFactor = value;
-    }
+        set;
+    } = Settings.CombatStore.SurpriseAttackMultiplier.Value;
 
+    [field: NVSettingsDependentField]
     public static float RangedCooldownMultiplierBad
     {
         get
         {
-            if (!(_rangedCooldownMultiplierBad < -1))
+            if (!(field < -1))
             {
-                return _rangedCooldownMultiplierBad;
+                return field;
             }
 
             if (Settings.CombatStore.RangedCooldownLinkedToCaps.Value)
             {
-                _rangedCooldownMultiplierBad = 1 / MultiplierCaps.min;
+                field = 1 / MultiplierCaps.min;
             }
             else
             {
-                _rangedCooldownMultiplierBad = Settings.CombatStore.RangedCooldownMinAndMax.Value.max / 100f;
+                field = Settings.CombatStore.RangedCooldownMinAndMax.Value.max / 100f;
             }
 
-            return _rangedCooldownMultiplierBad;
+            return field;
         }
-        set => _rangedCooldownMultiplierBad = value;
+        set;
     }
 
+    [field: NVSettingsDependentField]
     private static float RangedCooldownMultiplierGood
     {
         get
         {
-            if (!(_rangedCooldownMultiplierGood < -1))
+            if (!(field < -1))
             {
-                return _rangedCooldownMultiplierGood;
+                return field;
             }
 
             if (Settings.CombatStore.RangedCooldownLinkedToCaps.Value)
             {
-                _rangedCooldownMultiplierGood = 1 / MultiplierCaps.max;
+                field = 1 / MultiplierCaps.max;
             }
             else
             {
-                _rangedCooldownMultiplierGood = Settings.CombatStore.RangedCooldownMinAndMax.Value.min / 100f;
+                field = Settings.CombatStore.RangedCooldownMinAndMax.Value.min / 100f;
             }
 
-            return _rangedCooldownMultiplierGood;
+            return field;
         }
     }
 
@@ -143,12 +136,7 @@ public static class CombatHelpers
 
     public static float AdjustCooldownForGlow(float rangedCooldown, Pawn pawn)
     {
-        if (pawn == null)
-        {
-            return rangedCooldown;
-        }
-
-        if (pawn.TryGetComp<Comp_NightVision>() is not { } comp)
+        if (pawn == null || pawn.TryGetComp<Comp_NightVision>() is not { } comp)
         {
             return rangedCooldown;
         }
@@ -190,17 +178,15 @@ public static class CombatHelpers
     /// <returns></returns>
     public static float RangedCooldownMultiplier(int skill, float glowFactor)
     {
-        if (glowFactor < 1f - Constants.NV_EPSILON)
+        switch (glowFactor)
         {
-            return 1 + ((1 - glowFactor) * RangedCooldownMultiplierBad * (1 - (float)Math.Sqrt(0.05f * skill)));
+            case < 1f - Constants.NV_EPSILON:
+                return 1 + ((1 - glowFactor) * RangedCooldownMultiplierBad * (1 - (float)Math.Sqrt(0.05f * skill)));
+            case > 1f + Constants.NV_EPSILON:
+                return 1 + ((1 - glowFactor) * RangedCooldownMultiplierGood * (float)Math.Sqrt(0.05f * skill));
+            default:
+                return 1;
         }
-
-        if (glowFactor > 1f + Constants.NV_EPSILON)
-        {
-            return 1 + ((1 - glowFactor) * RangedCooldownMultiplierGood * (float)Math.Sqrt(0.05f * skill));
-        }
-
-        return 1;
     }
 
     public static float SurpriseAttackChance(float atkGlowFactor, float defGlowFactor)

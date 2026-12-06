@@ -27,20 +27,18 @@ public class NVGameComponent : GameComponent
     // Evilness originally = difficulty * 2
     // Rather than spend too long rethinking the entire value, simulate previous results using Difficulty.threatscale
     // 
-    public static float Evilness =>
-        //TODO fix
-        5;
+    public static float Evilness => 5;
 
-    //return GenMath.LerpDouble(0.1f, 2.2f, 0, 10, Find.Storyteller.difficulty?.threatScale ?? 1);
     public override void GameComponentTick()
     {
-        if (FlareRaidIsEnabled && SolarRaidStoryWorker == null)
+        switch (FlareRaidIsEnabled)
         {
-            SolarRaidStoryWorker = new SolarRaid_StoryWorker();
-        }
-        else if (!FlareRaidIsEnabled && SolarRaidStoryWorker != null)
-        {
-            SolarRaidStoryWorker = null;
+            case true when SolarRaidStoryWorker == null:
+                SolarRaidStoryWorker = new SolarRaid_StoryWorker();
+                break;
+            case false when SolarRaidStoryWorker != null:
+                SolarRaidStoryWorker = null;
+                break;
         }
 
         SolarRaidStoryWorker?.TickCheckForFlareRaid();
@@ -50,14 +48,15 @@ public class NVGameComponent : GameComponent
     public override void ExposeData()
     {
         base.ExposeData();
-        if (FlareRaidIsEnabled && Scribe.mode == LoadSaveMode.Saving)
+        switch (FlareRaidIsEnabled)
         {
-            SolarRaidStoryWorker?.ExposeData();
-        }
-        else if (FlareRaidIsEnabled && Scribe.mode == LoadSaveMode.LoadingVars)
-        {
-            SolarRaidStoryWorker = new SolarRaid_StoryWorker();
-            SolarRaidStoryWorker.ExposeData();
+            case true when Scribe.mode == LoadSaveMode.Saving:
+                SolarRaidStoryWorker?.ExposeData();
+                break;
+            case true when Scribe.mode == LoadSaveMode.LoadingVars:
+                SolarRaidStoryWorker = new SolarRaid_StoryWorker();
+                SolarRaidStoryWorker.ExposeData();
+                break;
         }
     }
 

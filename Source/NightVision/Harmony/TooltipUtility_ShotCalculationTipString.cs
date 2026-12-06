@@ -2,7 +2,6 @@
 using System.Linq;
 using System.Reflection.Emit;
 using HarmonyLib;
-using JetBrains.Annotations;
 using Verse;
 
 namespace NightVision.Harmony;
@@ -10,9 +9,7 @@ namespace NightVision.Harmony;
 [HarmonyPatch(typeof(TooltipUtility), nameof(TooltipUtility.ShotCalculationTipString))]
 public static class TooltipUtility_ShotCalculationTipString
 {
-    [HarmonyTranspiler]
-    [UsedImplicitly]
-    public static IEnumerable<CodeInstruction> ShotCalculationTipString_Transpiler(
+    public static IEnumerable<CodeInstruction> Transpiler(
         IEnumerable<CodeInstruction> instructions, ILGenerator il
     )
     {
@@ -36,9 +33,7 @@ public static class TooltipUtility_ShotCalculationTipString
         for (var i = 0; i < instructionsList.Count; i++)
         {
             var current = instructionsList[i];
-            if (current.Is(OpCodes.Call,
-                    signifyingMethodInfo) /*current.opcode == OpCodes.Call && current.OperandIs(signifyingMethodInfo) */
-                /*current.operand == signifyingMethodInfo*/)
+            if (current.Is(OpCodes.Call, signifyingMethodInfo))
             {
                 yield return current;
 

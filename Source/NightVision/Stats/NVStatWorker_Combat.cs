@@ -18,7 +18,7 @@ public class NVStatWorker_Combat : NVStatWorker
         return "";
     }
 
-    public override string GetStatDrawEntryLabel(StatDef statDef, float value, ToStringNumberSense numberSense,
+    public override string GetStatDrawEntryLabel(StatDef stat, float value, ToStringNumberSense numberSense,
         StatRequest optionalReq, bool finalized = true)
     {
         return "...";

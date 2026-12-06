@@ -15,7 +15,7 @@ public static class Pawn_BodySize
         //Currently not used anywhere. Future plans
         var modextension = __instance?.def?.GetModExtension<Stealth_ModExtension>();
 
-        if (modextension == null || !__instance.Spawned)
+        if (modextension == null || __instance is not { Spawned: true })
         {
             return;
         }

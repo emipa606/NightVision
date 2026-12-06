@@ -78,7 +78,7 @@ public static class SolarRaidGroupMaker
         var foundLeader = false;
         var highestCost = -1f;
 
-        for (;;)
+        while (true)
         {
             candidates.Clear();
 
@@ -168,17 +168,8 @@ public static class SolarRaidGroupMaker
             return highestCost;
         }
 
-        if (groupParms.dontUseSingleUseRocketLaunchers && pawnGenOption.kind.weaponTags.Contains("GunHeavy"))
-        {
-            return highestCost;
-        }
-
-        if (!MeleeConstraint(pawnGenOption))
-        {
-            return highestCost;
-        }
-
-        if (flag && pawnGenOption.kind.factionLeader)
+        if (groupParms.dontUseSingleUseRocketLaunchers && pawnGenOption.kind.weaponTags.Contains("GunHeavy") ||
+            !MeleeConstraint(pawnGenOption) || flag && pawnGenOption.kind.factionLeader)
         {
             return highestCost;
         }

@@ -11,7 +11,7 @@ namespace NightVision;
 
 public partial class Initialiser
 {
-    private void FindAllValidApparel()
+    private static void FindAllValidApparel()
     {
         var headgearCategoryDef = ThingCategoryDef.Named("Headgear");
         var fullHead = Defs_Rimworld.Head;

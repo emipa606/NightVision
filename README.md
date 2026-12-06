@@ -124,4 +124,4 @@ And thanks to all the Rimworld modders whose code I've perused and purloined in 
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/NightVision?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3404798880) | tags: night vision, photosensitivity
+[![Image](https://img.shields.io/github/v/release/emipa606/NightVision?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3404798880) | night vision, photosensitivity

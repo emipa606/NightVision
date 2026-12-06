@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using JetBrains.Annotations;
 using RimWorld;
 
 namespace NightVision.Harmony;
@@ -7,9 +6,7 @@ namespace NightVision.Harmony;
 [HarmonyPatch(typeof(Verb_MeleeAttack), "GetDodgeChance")]
 public static class VerbMeleeAttack_GetDodgeChance
 {
-    [HarmonyPostfix]
-    [UsedImplicitly]
-    public static void GetDodgeChance_Postfix(
+    public static void Postfix(
         ref float __result
     )
     {

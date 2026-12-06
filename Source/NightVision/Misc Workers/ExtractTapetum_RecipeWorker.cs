@@ -57,19 +57,16 @@ public class ExtractTapetum_RecipeWorker : Recipe_RemoveBodyPart
 
     public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(
         Pawn pawn,
-        RecipeDef recipeDef
+        RecipeDef recipe
     )
     {
         var parts =
             pawn.health.hediffSet.GetNotMissingParts(tag: Defs_Rimworld.EyeTag);
 
-        foreach (var part in parts.DefaultIfEmpty())
+        foreach (var part in parts.DefaultIfEmpty().Where(part =>
+                     !pawn.health.hediffSet.HasDirectlyAddedPartFor(part) && MedicalRecipesUtility.IsClean(pawn, part)))
         {
-            if (!pawn.health.hediffSet.HasDirectlyAddedPartFor(part)
-                && MedicalRecipesUtility.IsClean(pawn, part))
-            {
-                yield return part;
-            }
+            yield return part;
         }
     }
 }

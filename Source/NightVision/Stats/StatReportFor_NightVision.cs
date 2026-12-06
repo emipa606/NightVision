@@ -134,7 +134,7 @@ public static class StatReportFor_NightVision
 
                 StringToAppend = string.Format(
                     "    " + Str.ModifierLine,
-                    $"{comp.ParentPawn.def.LabelCap} {comp.RaceSightParts.First().LabelShort} x{comp.NumberOfRemainingEyes}",
+                    $"{comp.ParentPawn.def.LabelCap} {comp.RaceSightParts[0].LabelShort} x{comp.NumberOfRemainingEyes}",
                     effect * comp.NumberOfRemainingEyes
                 );
 

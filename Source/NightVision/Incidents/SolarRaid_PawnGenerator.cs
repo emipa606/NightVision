@@ -139,17 +139,15 @@ public static class SolarRaid_PawnGenerator
                         }
                     }
 
-                    if (ApparelGenUtility.GetNullPSApparelDefByTag(pawn.kindDef.apparelTags) is { } appDef)
+                    if (ApparelGenUtility.GetNullPSApparelDefByTag(pawn.kindDef.apparelTags) is { } appDef &&
+                        ApparelUtility.HasPartsToWear(pawn, appDef))
                     {
-                        if (ApparelUtility.HasPartsToWear(pawn, appDef))
-                        {
-                            var apparel = ThingMaker.MakeThing(
-                                appDef,
-                                appDef.MadeFromStuff ? GenStuff.RandomStuffByCommonalityFor(appDef) : null
-                            );
+                        var apparel = ThingMaker.MakeThing(
+                            appDef,
+                            appDef.MadeFromStuff ? GenStuff.RandomStuffByCommonalityFor(appDef) : null
+                        );
 
-                            pawn.apparel.Wear((Apparel)apparel, false);
-                        }
+                        pawn.apparel.Wear((Apparel)apparel, false);
                     }
 
                     break;
@@ -158,17 +156,15 @@ public static class SolarRaid_PawnGenerator
                 goto case 2;
             case 2:
 
-                if (ApparelGenUtility.GetGiveNVApparelDefByTag(pawn.kindDef.apparelTags) is { } nvAppDef)
+                if (ApparelGenUtility.GetGiveNVApparelDefByTag(pawn.kindDef.apparelTags) is { } nvAppDef &&
+                    ApparelUtility.HasPartsToWear(pawn, nvAppDef))
                 {
-                    if (ApparelUtility.HasPartsToWear(pawn, nvAppDef))
-                    {
-                        var apparel = ThingMaker.MakeThing(
-                            nvAppDef,
-                            nvAppDef.MadeFromStuff ? GenStuff.RandomStuffByCommonalityFor(nvAppDef) : null
-                        );
-                        PawnGenerator.PostProcessGeneratedGear(apparel, pawn);
-                        pawn.apparel.Wear((Apparel)apparel, false);
-                    }
+                    var apparel = ThingMaker.MakeThing(
+                        nvAppDef,
+                        nvAppDef.MadeFromStuff ? GenStuff.RandomStuffByCommonalityFor(nvAppDef) : null
+                    );
+                    PawnGenerator.PostProcessGeneratedGear(apparel, pawn);
+                    pawn.apparel.Wear((Apparel)apparel, false);
                 }
 
                 break;

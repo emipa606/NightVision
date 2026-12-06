@@ -10,67 +10,68 @@ public static class FloatExtensions
 {
     public static bool ApproxEq<T>(this T value, T other)
     {
-        if (value is float figure && other is float otherFigure)
+        switch (value)
         {
-            return figure.ApproxEq(otherFigure);
+            case float figure when other is float otherFigure:
+                return figure.ApproxEq(otherFigure);
+            case FloatRange range when other is FloatRange otherRange:
+                return range.min.ApproxEq(otherRange.min) && range.max.ApproxEq(otherRange.max);
+            default:
+                return value.Equals(other);
+        }
+    }
+
+
+    extension(float glow)
+    {
+        public bool GlowIsDarkOrBright()
+        {
+            return glow.GlowIsDarkness() || glow.GlowIsBright();
         }
 
-        if (value is FloatRange range && other is FloatRange otherRange)
+        public bool GlowIsDarkness()
         {
-            return range.min.ApproxEq(otherRange.min) && range.max.ApproxEq(otherRange.max);
+            return glow < Constants.MIN_GLOW_NO_GLOW - Constants.NV_EPSILON;
         }
 
-        return value.Equals(other);
-    }
+        public bool GlowIsBright()
+        {
+            return glow > Constants.MAX_GLOW_NO_GLOW + Constants.NV_EPSILON;
+        }
 
+        public bool GlowIsTrivial()
+        {
+            return !glow.GlowIsDarkOrBright();
+        }
 
-    public static bool GlowIsDarkOrBright(this float glow)
-    {
-        return GlowIsDarkness(glow) || GlowIsBright(glow);
-    }
+        public bool FactorIsNonTrivial()
+        {
+            return !glow.FactorIsTrivial();
+        }
 
-    public static bool GlowIsDarkness(this float glow)
-    {
-        return glow < Constants.MIN_GLOW_NO_GLOW - Constants.NV_EPSILON;
-    }
+        public bool FactorIsTrivial()
+        {
+            return glow.ApproxEq(Constants.TRIVIAL_FACTOR);
+        }
 
-    public static bool GlowIsBright(this float glow)
-    {
-        return glow > Constants.MAX_GLOW_NO_GLOW + Constants.NV_EPSILON;
-    }
+        public bool IsTrivial()
+        {
+            return Math.Abs(glow) < Constants.NV_EPSILON;
+        }
 
-    public static bool GlowIsTrivial(this float glow)
-    {
-        return !glow.GlowIsDarkOrBright();
-    }
+        public bool ApproxEq(float other)
+        {
+            return (glow - other).IsTrivial();
+        }
 
-    public static bool FactorIsNonTrivial(this float factor)
-    {
-        return !factor.FactorIsTrivial();
-    }
+        public bool IsNonTrivial()
+        {
+            return !glow.IsTrivial();
+        }
 
-    public static bool FactorIsTrivial(this float factor)
-    {
-        return factor.ApproxEq(Constants.TRIVIAL_FACTOR);
-    }
-
-    public static bool IsTrivial(this float value)
-    {
-        return Math.Abs(value) < Constants.NV_EPSILON;
-    }
-
-    public static bool ApproxEq(this float value, float other)
-    {
-        return (value - other).IsTrivial();
-    }
-
-    public static bool IsNonTrivial(this float value)
-    {
-        return !value.IsTrivial();
-    }
-
-    public static string ToStringSignedWholePercent(this float value)
-    {
-        return value.ToString("+0%;-0%;0%");
+        public string ToStringSignedWholePercent()
+        {
+            return glow.ToString("+0%;-0%;0%");
+        }
     }
 }

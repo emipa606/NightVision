@@ -14,13 +14,13 @@ public class SettingOption<T>
 
     public readonly string Tooltip;
 
-    private bool _valueChanged;
-
     protected Action CallBackOnValueChanged;
 
     public T StoredValue;
 
     public T TempValue;
+
+    private bool _valueChanged;
 
     public SettingOption(string label, T value, Action callBack = null, string tooltip = "")
     {

@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using JetBrains.Annotations;
 using Verse;
 
 namespace NightVision.Harmony;
@@ -7,11 +6,7 @@ namespace NightVision.Harmony;
 [HarmonyPatch(typeof(ShotReport), nameof(ShotReport.HitReportFor))]
 public static class ShotReport_HitReportFor
 {
-    [HarmonyPostfix]
-    [UsedImplicitly]
-    public static void HitReportFor_Postfix(
-        ref ShotReport __result,
-        Thing caster,
+    public static void Postfix(Thing caster,
         Verb verb,
         LocalTargetInfo target
     )

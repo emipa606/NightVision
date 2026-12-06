@@ -20,7 +20,7 @@ public partial class Initialiser
 
     //Try to dynamically inject tapetum into large predators ensuring coverage of as many biomes as possible
     //Fallsback to adding to the same animals as vanilla rimworld
-    private void AddTapetumRecipeToAnimals()
+    private static void AddTapetumRecipeToAnimals()
     {
         var bestAnimals = new List<ThingDef>();
         var tapetumResearch = ResearchProjectDef.Named("TapetumImplant");
@@ -82,7 +82,7 @@ public partial class Initialiser
         tapetumResearch.description += descAppendage.ToString();
     }
 
-    private IEnumerable<ThingDef> FallbackAnimals()
+    private static IEnumerable<ThingDef> FallbackAnimals()
     {
         return
             new List<ThingDef>

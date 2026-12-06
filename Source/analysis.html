@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>NightVision (Continued) analysis</title>
+</head>
+<body>
+<h1>NightVision (Continued) analysis</h1>
+<h1 id="nightvision-continued-c-code-review">NightVision (Continued) C# Code Review</h1>
+<h2 id="quick-wins">Quick Wins</h2>
+<h3 id="issue-dark-vision-gene-doesnt-prevent-darkness-related-shooting-debuff">Issue: Dark vision gene doesn't prevent darkness related shooting debuff</h3>
+<p><strong>Priority:</strong> High<br />
+<strong>Title:</strong> Dark vision gene doesn't prevent darkness related shooting debuff<br />
+<strong>Implementation Idea:</strong> Verify if the <code>DarkVisionGene</code> class or its associated methods correctly override or modify the shooting debuff logic. If necessary, update the <code>HitChanceGlowTransform</code> or <code>DodgeChanceFunction</code> methods in <code>CombatHelpers.cs</code> to account for the dark vision gene.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/S8jMNtmD">Trello Card</a></p>
+<h2 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary Suggestions (no Trello cards)</h2>
+<h3 id="suggestion-optimize-glowfactorforpawnattarget">Suggestion: Optimize GlowFactorForPawnAtTarget</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Optimize GlowFactorForPawnAtTarget<br />
+<strong>Implementation Idea:</strong> Review the <code>GlowFactorForPawnAtTarget</code> method to ensure it is efficient, especially when dealing with a large number of pawns. Consider caching results or simplifying calculations if possible.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h3 id="suggestion-refactor-compinspectstringextra">Suggestion: Refactor CompInspectStringExtra</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Refactor CompInspectStringExtra<br />
+<strong>Implementation Idea:</strong> The <code>CompInspectStringExtra</code> method in <code>Comp_NightVisionApparel.cs</code> could benefit from a refactor to improve readability and maintainability. Ensure that the method is concise and well-documented.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h2 id="deferred-work">Deferred Work</h2>
+<h3 id="issue-dark-vision-gene-doesnt-prevent-darkness-related-shooting-debuff-1">Issue: Dark vision gene doesn't prevent darkness related shooting debuff</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Dark vision gene doesn't prevent darkness related shooting debuff<br />
+<strong>Implementation Idea:</strong> The issue requires a deeper dive into the game's mechanics and the mod's integration with them. Further investigation is needed to determine the exact cause and appropriate solution.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/S8jMNtmD">Trello Card</a></p>
+
+</body>
+</html>

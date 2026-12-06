@@ -59,10 +59,7 @@ public static class PawnGenUtility
         var targetTrv = Traverse.Create(target);
         AccessTools.GetFieldNames(source).ForEach(f =>
         {
-            if (AccessTools.Field(source.GetType(), f) is { IsLiteral: true, IsInitOnly: false })
-            {
-            }
-            else
+            if (AccessTools.Field(source.GetType(), f) is not { IsLiteral: true, IsInitOnly: false })
             {
                 action(sourceTrv.Field(f), targetTrv.Field(f));
             }
@@ -78,11 +75,6 @@ public static class PawnGenUtility
         {
             return storedPKD;
         }
-
-        //var result = AccessTools.MakeDeepCopy<PawnKindDef>(original);
-
-        //var result = new PawnKindDef();
-        //Traverse.IterateFields(source: original, target: result, action: Traverse.CopyFields);
 
         var result = new PawnKindDef();
 

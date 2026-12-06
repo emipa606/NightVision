@@ -1,4 +1,4 @@
-﻿// Nightvision NightVision Constants.cs
+﻿// Nightvision Constants.cs
 // 
 // 03 08 2018
 // 

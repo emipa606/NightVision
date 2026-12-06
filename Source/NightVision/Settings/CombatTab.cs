@@ -14,16 +14,16 @@ public class CombatTab
     private readonly float IntSliderHeight = 28f;
 
     private readonly float LineHeight = Text.LineHeight;
+    private readonly float VerticalSpacing = 2f;
 
     private readonly float texRextXMod = 6f;
 
     private readonly float texRextYMod = 24f;
-    private readonly float VerticalSpacing = 2f;
-    private string[] bestAndWorstRangedCd = new string[2];
 
     private float MeleeSubListingHeight = 100f;
 
     private float RangedSubListingHeight = 100f;
+    private string[] bestAndWorstRangedCd = new string[2];
 
     public string surpBuffer;
 
@@ -182,7 +182,7 @@ public class CombatTab
         bestAndWorstRangedCd = new string[2];
     }
 
-    private void CheckIntRange(ref IntRange range, int mustInclude)
+    private static void CheckIntRange(ref IntRange range, int mustInclude)
     {
         if (range.TrueMax != range.max)
         {

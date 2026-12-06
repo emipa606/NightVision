@@ -30,11 +30,11 @@ public class Storage
         Constants.DEFAULT_MAX_CAP
     );
 
-    public bool NullRefWhenLoading;
-
     public Dictionary<ThingDef, ApparelVisionSetting> NVApparel = new();
 
     private bool NVEnabledForCE = true;
+
+    public bool NullRefWhenLoading;
 
 
     public Dictionary<ThingDef, Race_LightModifiers>
@@ -50,23 +50,17 @@ public class Storage
         // If custom caps are enabled then scribe them
         if (CustomCapsEnabled)
         {
-            if (Scribe.mode == LoadSaveMode.Saving)
+            if (Scribe.mode == LoadSaveMode.Saving && MultiplierCaps.min > MultiplierCaps.max)
             {
-                if (MultiplierCaps.min > MultiplierCaps.max)
-                {
-                    (MultiplierCaps.max, MultiplierCaps.min) = (MultiplierCaps.min, MultiplierCaps.max);
-                }
+                (MultiplierCaps.max, MultiplierCaps.min) = (MultiplierCaps.min, MultiplierCaps.max);
             }
 
             Scribe_Values.Look(ref MultiplierCaps.min, "LowerLimit", 0.8f);
             Scribe_Values.Look(ref MultiplierCaps.max, "UpperLimit", 1.2f);
 
-            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            if (Scribe.mode == LoadSaveMode.LoadingVars && MultiplierCaps.min > MultiplierCaps.max)
             {
-                if (MultiplierCaps.min > MultiplierCaps.max)
-                {
-                    (MultiplierCaps.max, MultiplierCaps.min) = (MultiplierCaps.min, MultiplierCaps.max);
-                }
+                (MultiplierCaps.max, MultiplierCaps.min) = (MultiplierCaps.min, MultiplierCaps.max);
             }
         }
 
@@ -107,7 +101,6 @@ public class Storage
         nullRef |= Scribes.ApparelDict(ref NVApparel);
         // THis is used later to clean up the code
         NullRefWhenLoading = nullRef;
-        //FieldClearer.ResetSettingsDependentFields();
     }
 
     public void ResetAllSettings()
@@ -137,8 +130,7 @@ public class Storage
         AllEyeHediffs = null;
         AllSightAffectingHediffs = null;
         Log.Message("NightVision.Storage.ResetAllSettings: Rebuilding Dictionaries");
-        var initialiser = new Initialiser();
-        initialiser.FindDefsToAddNightVisionTo();
+        Initialiser.FindDefsToAddNightVisionTo();
 
         Settings.Cache.Reset();
         FieldClearer.ResetSettingsDependentFields();

@@ -117,7 +117,7 @@ public class SolarRaid_IncidentWorker : IncidentWorker_RaidEnemy
 
             if (list4.Any())
             {
-                list2.Add(list4[0]);
+                list2.Add(list4?[0]);
             }
 
             foreach (var pawns in list3)
@@ -173,8 +173,6 @@ public class SolarRaid_IncidentWorker : IncidentWorker_RaidEnemy
 
     protected override bool TryResolveRaidFaction(IncidentParms parms)
     {
-        var map = (Map)parms.target;
-
         if (parms.faction != null)
         {
             return true;

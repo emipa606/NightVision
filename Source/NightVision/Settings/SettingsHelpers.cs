@@ -13,14 +13,12 @@ namespace NightVision;
 
 public static class SettingsHelpers
 {
-    private static Dictionary<Def, string> _tipStringHolder;
-
     public static Dictionary<Def, string> TipStringHolder
     {
         get
-            => _tipStringHolder
-               ?? (_tipStringHolder = new Dictionary<Def, string>());
-        private set => _tipStringHolder = value;
+            => field
+               ?? (field = new Dictionary<Def, string>());
+        private set;
     }
 
     public static float ModToMultiPercent(
@@ -83,7 +81,6 @@ public static class SettingsHelpers
         float maxFull
     )
     {
-        //int eyeCount = lightModifiers is Race_LightModifiers rlm ? rlm.EyeCount : 1; 
         //Draw indicators on zero light rect
         DrawIndicator(
             zeroRect,
@@ -155,36 +152,40 @@ public static class SettingsHelpers
 
         var result = def.description ?? def.LabelCap;
 
-        if (lightModifiers is Hediff_LightModifiers hediffMods)
+        switch (lightModifiers)
         {
-            if (hediffMods.AffectsEye)
+            case Hediff_LightModifiers hediffMods:
             {
-                result += "\n" + "NVHediffQualifier".Translate();
-            }
+                if (hediffMods.AffectsEye)
+                {
+                    result += "\n" + "NVHediffQualifier".Translate();
+                }
 
-            if (hediffMods.AutoAssigned)
-            {
-                result += "\n" + "NVHediffAutoAssigned".Translate(hediffMods.DefaultSetting.ToString().Translate());
+                if (hediffMods.AutoAssigned)
+                {
+                    result += "\n" + "NVHediffAutoAssigned".Translate(hediffMods.DefaultSetting.ToString().Translate());
+                }
+                else if (Math.Abs(lightModifiers.DefaultOffsets[0]) > Constants.NV_EPSILON
+                         || Math.Abs(lightModifiers.DefaultOffsets[1]) > Constants.NV_EPSILON)
+                {
+                    result += "\n"
+                              + "NVLoadedFromFile".Translate(
+                                  hediffMods.DefaultSetting.ToString().Translate(),
+                                  DefaultValuesLine(hediffMods.DefaultOffsets, false)
+                              );
+                }
+
+                break;
             }
-            else if (Math.Abs(lightModifiers.DefaultOffsets[0]) > Constants.NV_EPSILON
-                     || Math.Abs(lightModifiers.DefaultOffsets[1]) > Constants.NV_EPSILON)
-            {
+            case Race_LightModifiers rlm
+                when Math.Abs(lightModifiers.DefaultOffsets[0]) > Constants.NV_EPSILON
+                     || Math.Abs(lightModifiers.DefaultOffsets[1]) > Constants.NV_EPSILON:
                 result += "\n"
                           + "NVLoadedFromFile".Translate(
-                              hediffMods.DefaultSetting.ToString().Translate(),
-                              DefaultValuesLine(hediffMods.DefaultOffsets, false)
+                              Race_LightModifiers.GetSetting(rlm).ToString().Translate(),
+                              DefaultValuesLine(rlm.DefaultOffsets, true)
                           );
-            }
-        }
-        else if (lightModifiers is Race_LightModifiers rlm
-                 && (Math.Abs(lightModifiers.DefaultOffsets[0]) > Constants.NV_EPSILON
-                     || Math.Abs(lightModifiers.DefaultOffsets[1]) > Constants.NV_EPSILON))
-        {
-            result += "\n"
-                      + "NVLoadedFromFile".Translate(
-                          Race_LightModifiers.GetSetting(rlm).ToString().Translate(),
-                          DefaultValuesLine(rlm.DefaultOffsets, true)
-                      );
+                break;
         }
 
         TipStringHolder[def] = result;

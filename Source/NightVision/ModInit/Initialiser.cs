@@ -12,7 +12,7 @@ namespace NightVision;
 /// </summary>
 public partial class Initialiser
 {
-    public void Startup()
+    public static void Startup()
     {
         FieldClearer.FindSettingsDependentFields();
         FindDefsToAddNightVisionTo();
@@ -20,7 +20,7 @@ public partial class Initialiser
         AddTapetumRecipeToAnimals();
     }
 
-    public void FindDefsToAddNightVisionTo()
+    public static void FindDefsToAddNightVisionTo()
     {
         FindAllValidHediffs();
         FindAllValidRaces();

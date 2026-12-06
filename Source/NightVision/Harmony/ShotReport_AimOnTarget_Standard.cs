@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using JetBrains.Annotations;
 using Verse;
 
 // ReSharper disable InconsistentNaming
@@ -10,12 +9,7 @@ namespace NightVision.Harmony;
 [HarmonyPatch(MethodType.Getter)]
 public static class ShotReport_AimOnTargetChanceStandardTarget
 {
-    [HarmonyPostfix]
-    [UsedImplicitly]
-    public static void Postfix(
-        //ref ShotReport __instance,
-        ref float __result
-    )
+    public static void Postfix(ref float __result)
     {
         if (CurrentShot.NoShot || !CurrentShot.GlowFactor.FactorIsNonTrivial())
         {

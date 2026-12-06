@@ -14,15 +14,14 @@ namespace NightVision;
 
 public class Hediff_LightModifiers : LightModifiersBase
 {
-    private float[] _defaultOffsets;
-
-    [CanBeNull] private HediffCompProperties_NightVision _hediffCompProps;
-
-    private HediffDef _parentDef;
     public bool AffectsEye = false;
     public bool AutoAssigned = false;
 
     public VisionType IntSetting;
+
+    [CanBeNull] private HediffCompProperties_NightVision _hediffCompProps;
+
+    private HediffDef _parentDef;
 
     public Hediff_LightModifiers()
     {
@@ -82,35 +81,35 @@ public class Hediff_LightModifiers : LightModifiersBase
     {
         get
         {
-            if (_defaultOffsets != null)
+            if (field != null)
             {
-                return _defaultOffsets;
+                return field;
             }
 
             switch (DefaultSetting)
             {
                 default:
-                    _defaultOffsets = new float[2];
+                    field = new float[2];
 
                     break;
                 case VisionType.NVNightVision:
-                    _defaultOffsets = NVLightModifiers.Offsets.ToArray();
+                    field = NVLightModifiers.Offsets.ToArray();
 
                     break;
                 case VisionType.NVPhotosensitivity:
-                    _defaultOffsets = PSLightModifiers.Offsets.ToArray();
+                    field = PSLightModifiers.Offsets.ToArray();
 
                     break;
                 case VisionType.NVCustom:
 
-                    _defaultOffsets = _hediffCompProps != null
+                    field = _hediffCompProps != null
                         ? [_hediffCompProps.ZeroLightMod, _hediffCompProps.FullLightMod]
                         : new float[2];
 
                     break;
             }
 
-            return _defaultOffsets;
+            return field;
         }
     }
 
@@ -136,13 +135,13 @@ public class Hediff_LightModifiers : LightModifiersBase
     /// <summary>
     /// </summary>
     /// <param name="glow"> [0,1]</param>
-    /// <param name="numOfEyesNormalisedFor">Required for hediffs</param>
+    /// <param name="numEyesNormalisedFor">Required for hediffs</param>
     /// <returns>Normalised value if hediff is an eye hediff</returns>
     public override float GetEffectAtGlow(
         float glow,
-        int numOfEyesNormalisedFor = 1)
+        int numEyesNormalisedFor = 1)
     {
-        return AffectsEye ? base.GetEffectAtGlow(glow, numOfEyesNormalisedFor) : base.GetEffectAtGlow(glow);
+        return AffectsEye ? base.GetEffectAtGlow(glow, numEyesNormalisedFor) : base.GetEffectAtGlow(glow);
     }
 
     public void InitialiseNewFromSettings(

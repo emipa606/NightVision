@@ -14,6 +14,9 @@ namespace NightVision;
 
 public class Race_LightModifiers : LightModifiersBase
 {
+    public VisionType IntSetting = VisionType.NVNone;
+
+    public bool ShouldShowInSettings = true;
     private float[] _defaultOffsets;
 
     private int _eyeCount;
@@ -21,9 +24,6 @@ public class Race_LightModifiers : LightModifiersBase
     [CanBeNull] private CompProperties_NightVision _nvCompProps;
 
     private ThingDef _parentDef;
-    public VisionType IntSetting = VisionType.NVNone;
-
-    public bool ShouldShowInSettings = true;
 
     [UsedImplicitly]
     public Race_LightModifiers()
@@ -159,12 +159,6 @@ public class Race_LightModifiers : LightModifiersBase
         CountEyes();
         AttachCompProps();
     }
-
-    // Already normalised in the indexer
-    //public override float GetEffectAtGlow(
-    //    float glow,
-    //    int   numEyesNormalisedFor = 1) =>
-    //            base.GetEffectAtGlow(glow, _eyeCount);
 
     public override bool ShouldBeSaved()
     {

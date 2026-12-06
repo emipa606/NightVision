@@ -12,7 +12,7 @@ using Verse;
 
 namespace NightVision.Testing;
 
-public class DebugFlareRaidPawnGen
+public static class DebugFlareRaidPawnGen
 {
     [DebugOutput("NightVision")]
     public static void FlareRaidPawnGroupsMade()

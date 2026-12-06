@@ -48,7 +48,6 @@ public class DebugTab
             rowRect.y += Constants.ROW_HEIGHT;
             Text.Font = GameFont.Tiny;
             Widgets.Label(rowRect, "NVCapsExp".Translate());
-            //Text.Font =  GameFont.Small;
             rowRect.y += Constants.ROW_HEIGHT /*+ Constants.RowGap*/;
 
             cache.MinCache = Widgets.HorizontalSlider(

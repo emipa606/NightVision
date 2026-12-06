@@ -9,6 +9,7 @@ using Harmony;
 #else
 using HarmonyLib;
 #endif
+using System.Reflection;
 using NightVision.Harmony.Manual;
 using RimWorld;
 using Verse;
@@ -59,7 +60,7 @@ public static class NVHarmonyPatcher
             addHediffMethod,
             null,
             new HarmonyMethod(typeof(PawnHealthTracker_AddHediff),
-                nameof(PawnHealthTracker_AddHediff.AddHediff_Postfix))
+                nameof(PawnHealthTracker_AddHediff.Postfix))
         );
 
         NVHarmony.Patch(
@@ -69,6 +70,6 @@ public static class NVHarmonyPatcher
         );
 
 
-        NVHarmony.PatchAll();
+        NVHarmony.PatchAll(Assembly.GetExecutingAssembly());
     }
 }

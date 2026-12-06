@@ -13,7 +13,7 @@ namespace NightVision;
 
 public partial class Initialiser
 {
-    private void FindAllValidHediffs()
+    private static void FindAllValidHediffs()
     {
         //Essentially we construct two collections: 
         //  the first contains all hediffs that affect sight/are applied to eyes/have our HediffComp_NightVision
@@ -87,7 +87,7 @@ public partial class Initialiser
     /// </summary>
     /// <param name="sightAffectingHediffs"></param>
     /// <param name="eyeHediffs"></param>
-    private void InitialiseHediffLightMods(List<HediffDef> sightAffectingHediffs, List<HediffDef> eyeHediffs)
+    private static void InitialiseHediffLightMods(List<HediffDef> sightAffectingHediffs, List<HediffDef> eyeHediffs)
     {
         var hediffLightMods = Settings.Store.HediffLightMods ?? new Dictionary<HediffDef, Hediff_LightModifiers>();
 
@@ -96,13 +96,10 @@ public partial class Initialiser
         //Check to see if any non eye hediffs have the right comp
         foreach (var hediffDef in sightNotEyeHediffs)
         {
-            if (!hediffLightMods.TryGetValue(hediffDef, out var value)
-                || value == null)
+            if ((!hediffLightMods.TryGetValue(hediffDef, out var value)
+                 || value == null) && hediffDef.HasComp(typeof(HediffComp_NightVision)))
             {
-                if (hediffDef.HasComp(typeof(HediffComp_NightVision)))
-                {
-                    hediffLightMods[hediffDef] = new Hediff_LightModifiers(hediffDef);
-                }
+                hediffLightMods[hediffDef] = new Hediff_LightModifiers(hediffDef);
             }
 
             if (value != null && AutoQualifier.HediffCheck(hediffDef) != null)

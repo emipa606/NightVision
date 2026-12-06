@@ -4,7 +4,6 @@
 // 
 // 21 07 2018
 
-using JetBrains.Annotations;
 using RimWorld;
 using Verse;
 
@@ -14,14 +13,13 @@ namespace NightVision;
 ///     Night vision defs
 /// </summary>
 [DefOf]
-[UsedImplicitly]
 public static class Defs_NightVision
 {
     // Stat defs used for stat reports
-    [UsedImplicitly] public static StatDef LightSensitivity = StatDef.Named("LightSensitivity");
+    public static readonly StatDef LightSensitivity = StatDef.Named("LightSensitivity");
 
-    [UsedImplicitly] public static StatDef NightVision = StatDef.Named("NightVision");
+    public static readonly StatDef NightVision = StatDef.Named("NightVision");
 
     // Surgery Recipe that is added to animals 
-    [UsedImplicitly] public static RecipeDef ExtractTapetumLucidum;
+    public static RecipeDef ExtractTapetumLucidum;
 }

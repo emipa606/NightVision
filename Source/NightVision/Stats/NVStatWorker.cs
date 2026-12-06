@@ -38,7 +38,7 @@ public class NVStatWorker : StatWorker
             return $"x{GetValueUnfinalized(optionalReq).ToStringPercent()}";
         }
 #else
-    public override string GetStatDrawEntryLabel(StatDef pStat, float value, ToStringNumberSense numberSense,
+    public override string GetStatDrawEntryLabel(StatDef stat, float value, ToStringNumberSense numberSense,
         StatRequest optionalReq,
         bool finalized = true)
     {

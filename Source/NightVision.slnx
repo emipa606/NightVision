@@ -6,4 +6,31 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="NightVision/NightVision.csproj" />
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/AddRecipeToHumanLike.xml" />
+    <File Path="../1.7/Patches/ExamplePatchForApparel.xml" />
+    <File Path="../1.7/Patches/ExamplePatchForHediffs.xml" />
+    <File Path="../1.7/Patches/ExamplePatchForRace.xml" />
+    <File Path="../1.7/Patches/ThoughtDef.xml" />
+    <File Path="../1.7/Patches/TraderKinds.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/">
+    <File Path="../1.7/Defs/Incidents.xml" />
+    <File Path="../1.7/Defs/NightVision_Apparel.xml" />
+    <File Path="../1.7/Defs/NightVision_Hediffs.xml" />
+    <File Path="../1.7/Defs/NightVision_Items.xml" />
+    <File Path="../1.7/Defs/NightVision_Stat.xml" />
+    <File Path="../1.7/Defs/NightVision_Surgery.xml" />
+    <File Path="../1.7/Defs/ResearchProjects.xml" />
+    <File Path="../1.7/Defs/ThoughtDef_TooBright.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Basics.xml" />
+    <File Path="../Languages/English/Keyed/Combat_Settings.xml" />
+    <File Path="../Languages/English/Keyed/Combat.xml" />
+    <File Path="../Languages/English/Keyed/Incidents.xml" />
+  </Folder>
 </Solution>
